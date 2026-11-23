@@ -84,6 +84,27 @@ def paired_bootstrap(keep, y, patient_ids, probas, reference, n_boot=200, seed=4
     return pd.DataFrame(rows).T
 
 
+def evaluate_episode_sensitivity(df, proba, threshold, early=EARLY, late=LATE):
+    """Computes patient-level episode sensitivity within [-early, +late] hours of onset."""
+    pos = df.groupby("patient_id").cumcount()
+    first_one = pos.where(df["SepsisLabel"] == 1).groupby(df["patient_id"]).transform("min")
+    rel = pos - (first_one + LABEL_SHIFT)
+
+    # Filter to septic patients inside the scoring window [-12, +3]
+    in_window = (rel >= -early) & (rel <= late)
+    septic_pids = df.loc[first_one.notna(), "patient_id"].unique()
+
+    # Find which septic patients had at least one alarm inside the window
+    alerts = in_window & (proba >= threshold)
+    caught_pids = df.loc[alerts, "patient_id"].unique()
+
+    return {
+        "episode_sensitivity": float(len(caught_pids) / len(septic_pids)),
+        "septic_patients_caught": int(len(caught_pids)),
+        "total_septic_patients": int(len(septic_pids)),
+    }
+
+
 # check window_target with artifical patient data
 def run_tests():
     sick = pd.DataFrame({"patient_id": "p1", "ICULOS": np.arange(1, 61),
