@@ -35,4 +35,9 @@ uv run src/make_figures.py --direction A_to_B --> output: outputs/[direction]/fi
 
 ## Additional files
 
+For PCA Analysis 
+uv run src/pca_analysis.py --> output: reports/pca - outputs include pca_summary.txt as well as csv and png
+
+
+
 
