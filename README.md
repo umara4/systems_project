@@ -1,2 +1,38 @@
 # systems_project
-The final project for Systems and Toolchain in AI at CMU
+The final project for AI Systems and Toolchains at CMU
+
+Research Question: How reliably can sepsis be detected in a -12 to +3 hour window, relative to onset? And, how does a model trained on Hospital A data generalize to Hospital B and vice versa?
+
+uv sync --> to align the virtual environment with the project dependencies                                                      
+
+## Data loading:
+loading the psv file?
+
+uv run psv_to_parquet.py
+
+## Generate split data files:
+Both files generate train, validation, and test parquet files. 
+
+uv run split_data.py --> output: data/parquet_split/ : train_A.parquet, validation_A.parquet, test_B.parquet
+
+
+uv run split_data_reverse.py --> output: data/parquet_split_reverse/ : train_B.parquet, validation_B.parquet, test_A.parquet
+
+## Workflow for building and evaluating the modles:
+Run the following set of commands once per direction (A_to_B and B_to_A):
+
+uv run src/preprocessing_split_data.py --direction A_to_B 
+--> output: data/clean/A_to_B/ : train_A.parquet, validation_A.parquet, test_B.parquet
+
+
+uv run src/train_models.py --direction A_to_B --> output: outputs/[direction]/: models.joblib, val_results.csv, grid_[mode]l.csv
+
+
+uv run src/evaluate_test.py --direction A_to_B --> output: outputs/[direction]/: test_results.csv, test_proba.joblib
+
+
+uv run src/make_figures.py --direction A_to_B --> output: outputs/[direction]/figures/ (as PNGs)
+
+## Additional files
+
+
