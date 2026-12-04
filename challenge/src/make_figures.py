@@ -1,7 +1,7 @@
 """Report figures for one direction:
 
-Needs the outputs of train_models.py and evaluate_test.py. Requires seaborn and shap
-(uv add seaborn shap). Writes PNGs to challenge/outputs/<direction>/figures/.
+Needs the outputs of train_models.py and evaluate_test.py. 
+Writes PNGs to challenge/outputs/<direction>/figures/.
 Run:  python src/make_figures.py --direction A_to_B      (or B_to_A)
 """
 import argparse
