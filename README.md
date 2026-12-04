@@ -6,11 +6,13 @@ Research Question: How reliably can sepsis be detected in a -12 to +3 hour windo
 uv sync --> to align the virtual environment with the project dependencies                                                      
 
 ## Data loading:
-loading the psv file?
+We downloaded the data as a .psv file from: https://physionet.org/content/challenge-2019/1.0.0/ 
+We ran psv_to_parquet.py to convert the raw data to parquet files
+data/parquet_raw/training_setA.parquet (this is Hospital A raw data)
+data/parquet_raw/training_setB.parquet (this is Hospital B raw data)
 
-uv run psv_to_parquet.py
 
-## Generate split data files:
+## (Start Here) Generate split data files:
 Both files generate train, validation, and test parquet files. 
 
 uv run split_data.py --> output: data/parquet_split/ : train_A.parquet, validation_A.parquet, test_B.parquet
@@ -25,13 +27,17 @@ uv run src/preprocessing_split_data.py --direction A_to_B
 --> output: data/clean/A_to_B/ : train_A.parquet, validation_A.parquet, test_B.parquet
 
 
-uv run src/train_models.py --direction A_to_B --> output: outputs/[direction]/: models.joblib, val_results.csv, grid_[mode]l.csv
+uv run src/train_models.py --direction A_to_B --> output: outputs/[direction]/: models.joblib, val_results.csv, grid_[model].csv
 
 
 uv run src/evaluate_test.py --direction A_to_B --> output: outputs/[direction]/: test_results.csv, test_proba.joblib
 
 
 uv run src/make_figures.py --direction A_to_B --> output: outputs/[direction]/figures/ (as PNGs)
+
+preprocessing_split_data.py: prints dataset summary statistics
+train_models.py: prints hyperparameter tuning grid for each model and validation score summary
+evaluate_test.py: prints test scores and metrics for all models 
 
 ## Additional files
 
