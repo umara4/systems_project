@@ -7,8 +7,11 @@ uv sync --> to align the virtual environment with the project dependencies
 
 ## Data loading:
 We downloaded the data as a .psv file from: https://physionet.org/content/challenge-2019/1.0.0/ 
+
 We ran psv_to_parquet.py to convert the raw data to parquet files
+
 data/parquet_raw/training_setA.parquet (this is Hospital A raw data)
+
 data/parquet_raw/training_setB.parquet (this is Hospital B raw data)
 
 
@@ -36,7 +39,9 @@ uv run src/evaluate_test.py --direction A_to_B --> output: outputs/[direction]/:
 uv run src/make_figures.py --direction A_to_B --> output: outputs/[direction]/figures/ (as PNGs)
 
 preprocessing_split_data.py: prints dataset summary statistics
+
 train_models.py: prints hyperparameter tuning grid for each model and validation score summary
+
 evaluate_test.py: prints test scores and metrics for all models 
 
 ## Additional files
