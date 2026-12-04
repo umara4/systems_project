@@ -12,7 +12,7 @@ data/parquet_raw/training_setA.parquet (this is Hospital A raw data)
 data/parquet_raw/training_setB.parquet (this is Hospital B raw data)
 
 
-## (Start Here) Generate split data files:
+## Generate split data files:
 Both files generate train, validation, and test parquet files. 
 
 uv run src/split_data.py --> output: data/parquet_split/ : train_A.parquet, validation_A.parquet, test_B.parquet
@@ -20,7 +20,7 @@ uv run src/split_data.py --> output: data/parquet_split/ : train_A.parquet, vali
 
 uv run src/split_data_reverse.py --> output: data/parquet_split_reverse/ : train_B.parquet, validation_B.parquet, test_A.parquet
 
-## Workflow for building and evaluating the modles:
+## Workflow for building and evaluating the models:
 Run the following set of commands once per direction (A_to_B and B_to_A):
 
 uv run src/preprocessing_split_data.py --direction A_to_B 
