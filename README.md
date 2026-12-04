@@ -15,25 +15,25 @@ data/parquet_raw/training_setB.parquet (this is Hospital B raw data)
 ## (Start Here) Generate split data files:
 Both files generate train, validation, and test parquet files. 
 
-uv run src/challenge/split_data.py --> output: data/parquet_split/ : train_A.parquet, validation_A.parquet, test_B.parquet
+uv run src/split_data.py --> output: data/parquet_split/ : train_A.parquet, validation_A.parquet, test_B.parquet
 
 
-uv run src/challenge/split_data_reverse.py --> output: data/parquet_split_reverse/ : train_B.parquet, validation_B.parquet, test_A.parquet
+uv run src/split_data_reverse.py --> output: data/parquet_split_reverse/ : train_B.parquet, validation_B.parquet, test_A.parquet
 
 ## Workflow for building and evaluating the modles:
 Run the following set of commands once per direction (A_to_B and B_to_A):
 
-uv run src/challenge/preprocessing_split_data.py --direction A_to_B 
+uv run src/preprocessing_split_data.py --direction A_to_B 
 --> output: data/clean/A_to_B/ : train_A.parquet, validation_A.parquet, test_B.parquet
 
 
-uv run src/challenge/train_models.py --direction A_to_B --> output: outputs/[direction]/: models.joblib, val_results.csv, grid_[model].csv
+uv run src/train_models.py --direction A_to_B --> output: outputs/[direction]/: models.joblib, val_results.csv, grid_[model].csv
 
 
-uv run src/challenge/evaluate_test.py --direction A_to_B --> output: outputs/[direction]/: test_results.csv, test_proba.joblib
+uv run src/evaluate_test.py --direction A_to_B --> output: outputs/[direction]/: test_results.csv, test_proba.joblib
 
 
-uv run src/challenge/make_figures.py --direction A_to_B --> output: outputs/[direction]/figures/ (as PNGs)
+uv run src/make_figures.py --direction A_to_B --> output: outputs/[direction]/figures/ (as PNGs)
 
 preprocessing_split_data.py: prints dataset summary statistics
 train_models.py: prints hyperparameter tuning grid for each model and validation score summary
@@ -42,7 +42,7 @@ evaluate_test.py: prints test scores and metrics for all models
 ## Additional files
 
 For PCA Analysis 
-uv run src/challenge/pca_analysis.py --> output: reports/pca - outputs include pca_summary.txt as well as csv and png
+uv run src/pca_analysis.py --> output: reports/pca - outputs include pca_summary.txt as well as csv and png
 
 
 
